@@ -158,7 +158,9 @@
 </template>
 
 <script>
+import Vue from 'vue';
 import Component from 'vue-class-component';
+import { VueReCaptcha } from 'vue-recaptcha-v3';
 import Program from '@programs/Program';
 import IconEmail from '@assets/icons/email.png';
 
@@ -188,7 +190,20 @@ import IconEmail from '@assets/icons/email.png';
     this.init();
   },
   methods: {
-    init() {},
+    init() {
+      this.loadRecaptcha();
+    },
+    loadRecaptcha() {
+      if (!process.env.VUE_APP_RECAPTCHA_V3_SITE_KEY) return;
+
+      Vue.use(VueReCaptcha, {
+        siteKey: process.env.VUE_APP_RECAPTCHA_V3_SITE_KEY,
+        loaderOptions: {
+          useRecaptchaNet: true,
+          autoHideBadge: true
+        }
+      });
+    },
     getMessageKey(status) {
       switch (status) {
         case 1:

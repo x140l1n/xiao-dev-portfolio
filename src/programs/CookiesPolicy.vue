@@ -8,7 +8,7 @@
       </div>
       <div class="card-body">
         <p class=" text-muted text-end mb-3">
-          <small><strong>Last updated:</strong> October 8, 2024</small>
+          <small><strong>Last updated:</strong> November 30, 2026</small>
         </p>
         <p>
           This Cookies Policy explains how <strong>{{ getHost }}</strong> uses cookies and similar technologies to recognize users 
@@ -31,7 +31,9 @@
             1. Essential Cookies
           </h6>
           <p class="mb-0">
-            These cookies are necessary to provide users with services available through this website and to use some of its features, such as access to secure areas.
+            These cookies are necessary for this website to work and do not track users. 
+            The <strong>cc_cookie</strong> cookie stores the cookie preferences for 6 months, 
+            and the browser local storage keeps the selected theme and language.
           </p>
         </div>
         <div class="bg-white p-3 rounded border mb-3">
@@ -39,9 +41,9 @@
             2. Analytics Cookies
           </h6>
           <p class="mb-0">
-            Google Analytics is used to collect information about how this website is used. 
-            These cookies help understand which pages are visited, how long users stay, and other metrics that help improve the overall user experience. 
-            Information collected by these cookies is anonymized and does not include personal data.
+            Google Analytics is used to collect information about how this website is used, such as which sections are opened. 
+            Google Analytics is only loaded, and its cookies (<strong>_ga</strong> and <strong>_ga_*</strong>, 2 years) are only set, 
+            after the analytics cookies are accepted. If they are rejected or the consent is withdrawn, Google Analytics is disabled and these cookies are deleted.
           </p>
         </div>
         <div class="bg-white p-3 rounded border mb-3">
@@ -49,16 +51,29 @@
             3. Security Cookies
           </h6>
           <p class="mb-0">
-            reCAPTCHA v3 is used to protect this website from fraudulent activity and ensure it is being accessed by humans and not bots. 
-            reCAPTCHA sets cookies to ensure proper functionality and user verification.
+            reCAPTCHA v3 is used to protect the contact form from spam and abuse. 
+            It is only loaded when the contact form is opened, and Google may then set cookies and collect data to tell humans and bots apart. 
+            The Google
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Privacy Policy</a>
+            and
+            <a
+              href="https://policies.google.com/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Terms of Service</a>
+            apply.
           </p>
         </div>
         <h5 class="fw-bold">
           Managing Cookies
         </h5>
         <p>
-          Users have the right to accept or reject cookies. Cookie preferences can be exercised by modifying browser settings. 
-          Please note that if cookies are disabled, some parts of this website may not function properly.
+          Users have the right to accept or reject cookies. Cookie preferences can be changed or the consent withdrawn at any time 
+          from the cookie icon in the taskbar. Cookies can also be deleted from the browser settings.
         </p>
         <h5 class="fw-bold">
           Changes to This Cookies Policy

@@ -4,23 +4,12 @@ import moment from 'moment';
 import VueMoment from 'vue-moment';
 import resize from 'vue-resize-directive';
 import VueGtag from 'vue-gtag';
-import { VueReCaptcha } from 'vue-recaptcha-v3';
 import i18n from '@src/locales';
 import 'bootstrap/dist/js/bootstrap';
 import 'moment/locale/es';
 import '@src/assets/scss/styles.scss';
 
 Vue.config.productionTip = process.env.NODE_ENV === 'production';
-
-if (process.env.VUE_APP_RECAPTCHA_V3_SITE_KEY) {
-  Vue.use(VueReCaptcha, {
-    siteKey: process.env.VUE_APP_RECAPTCHA_V3_SITE_KEY,
-    loaderOptions: {
-      useRecaptchaNet: true,
-      autoHideBadge: true
-    }
-  });
-}
 
 if (process.env.VUE_APP_GA_ID) {
   Vue.use(VueGtag, {
@@ -31,7 +20,7 @@ if (process.env.VUE_APP_GA_ID) {
         send_page_view: false
       }
     },
-    enabled: true
+    bootstrap: false
   });
 }
 
