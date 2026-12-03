@@ -120,6 +120,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
 }
 
 /**
+ * Escape a value so it is rendered as text inside the email HTML body.
+ *
+ * @param string $value
+ * @return string
+ */
+function escapeHtml(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/**
  * Send an email.
  * 
  * @return array<string, mixed>
@@ -188,15 +199,17 @@ function sendEmail(): array
             $mail->addAddress($email);
         }
 
+        $host = escapeHtml($_SERVER['HTTP_HOST'] ?? '');
+
         $mail->Subject = $subject;
         $mail->Body = '
             <html>
             <body>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>First name:</strong><br>' . $firstname . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Last name:</strong><br>' . $lastname . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Email:</strong><br>' . $from . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Message:</strong><br>' . nl2br(mb_convert_encoding($message, 'UTF-8', 'auto')) . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><em>This message was sent from the website \'<a href=\'' . $_SERVER['HTTP_HOST'] . '\'>' . $_SERVER['HTTP_HOST'] . '</a>\'.</em></p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>First name:</strong><br>' . escapeHtml($firstname) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Last name:</strong><br>' . escapeHtml($lastname) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Email:</strong><br>' . escapeHtml($from) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Message:</strong><br>' . nl2br(escapeHtml(mb_convert_encoding($message, 'UTF-8', 'auto'))) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><em>This message was sent from the website \'<a href=\'' . $host . '\'>' . $host . '</a>\'.</em></p>
             </body>
             </html>
         ';
