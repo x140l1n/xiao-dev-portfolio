@@ -236,7 +236,10 @@ export default {
       recaptchaError: 'reCAPTCHA verification failed. Please try again.',
       serverError: 'Server error. Please try again later.',
       networkError: 'Network connection error. Please check your connection.'
-    }
+    },
+    privacyNotice: 'Controller: Xiaolin Jin Lin. Purpose: to reply to your message. ' +
+      'You can exercise your rights of access, rectification and erasure by writing to {email}. More information in the {link}.',
+    recaptchaNotice: 'This form is protected by reCAPTCHA and the Google {privacy} and {terms} apply.'
   },
   browser: {
     title: 'Browser',
@@ -252,6 +255,71 @@ export default {
     title: 'Cookies Policy',
     lastUpdated: 'Last updated',
     date: 'October 8, 2024'
+  },
+  privacyPolicy: {
+    title: 'Privacy Policy',
+    lastUpdated: 'Last updated',
+    date: 'December 3, 2026',
+    intro: 'This Privacy Policy explains which personal data is processed on {host}, what it is used for and which rights you have over it.',
+    controller: {
+      title: 'Data controller',
+      text: 'The controller of your data is Xiaolin Jin Lin. You can get in touch by writing to {email}.'
+    },
+    processing: {
+      title: 'Which data is processed and why',
+      labels: {
+        data: 'Data',
+        purpose: 'Purpose',
+        legalBasis: 'Legal basis',
+        retention: 'Retention'
+      },
+      contact: {
+        title: 'Contact form',
+        data: 'Email address, first name, last name, subject and message.',
+        purpose: 'To reply to your message. The data is sent by email and is not stored in any database of this website.',
+        legalBasis: 'Your consent, given when sending the form (art. 6.1.a GDPR).',
+        retention: 'As long as needed to handle your message and any relationship arising from it.'
+      },
+      analytics: {
+        title: 'Web analytics (Google Analytics)',
+        data: 'Cookie identifier, sections opened, device and browser type, and approximate location.',
+        purpose: 'To understand how the website is used in order to improve it.',
+        legalBasis: 'Your consent in the cookie banner (art. 6.1.a GDPR). ' +
+          'It is only enabled if you accept the analytics cookies, and you can withdraw it at any time from the cookie icon in the taskbar.',
+        retention: 'Up to 14 months in Google Analytics. The cookies last 2 years at most.'
+      },
+      recaptcha: {
+        title: 'Spam protection (Google reCAPTCHA)',
+        data: 'IP address, browser and device data, and interaction with the page.',
+        purpose: 'To check that the contact form is sent by a person and not by a bot.',
+        legalBasis: 'Legitimate interest in protecting the form against spam and abuse (art. 6.1.f GDPR). It is only loaded when the contact form is opened.',
+        retention: 'As set by Google in its privacy policy.'
+      }
+    },
+    recipients: {
+      title: 'Recipients and international transfers',
+      text: 'The data is not sold or shared with third parties. ' +
+        'The web hosting provider, the email provider and Google (Google Analytics and reCAPTCHA) take part in providing the service. ' +
+        'Google may process data in the United States under the EU-U.S. Data Privacy Framework. More information in the {googlePrivacy}.'
+    },
+    rights: {
+      title: 'Your rights',
+      text: 'You can exercise your rights of access, rectification, erasure, objection, restriction of processing and portability, and withdraw your consent at any time, by writing to {email}. ' +
+        'If you consider that your data is not processed correctly, you can lodge a complaint with the Spanish Data Protection Agency ({aepd}).'
+    },
+    cookies: {
+      title: 'Cookies',
+      text: 'The use of cookies is explained in the {cookiesPolicy}.'
+    },
+    changes: {
+      title: 'Changes to this policy',
+      text: 'This policy may be updated to reflect changes to the website or to the regulations. The date of the last update is shown at the top.'
+    },
+    links: {
+      googlePrivacy: 'Google Privacy Policy',
+      privacy: 'Privacy Policy',
+      googleTerms: 'Terms of Service'
+    }
   },
   cookies: {
     consent: {

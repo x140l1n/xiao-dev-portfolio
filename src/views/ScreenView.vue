@@ -276,6 +276,11 @@ import { v4 } from 'uuid';
 
 let isAnalyticsBootstrapped = false;
 
+const PROGRAMS_BY_HASH = {
+  '#cookies': 'CookiesPolicy',
+  '#privacy': 'PrivacyPolicy'
+};
+
 export default {
   components: {
     TaskBar
@@ -378,7 +383,8 @@ export default {
                   {
                     title: 'More Information',
                     description: `For any queries regarding the cookie policy and choices, 
-                                          please use the contact form on this website or click <a href="#cookies">here</a> to learn more.`
+                                          please use the contact form on this website. More information in the <a href="#cookies">Cookies Policy</a> 
+                                          and the <a href="#privacy">Privacy Policy</a>.`
                   }
                 ]
               }
@@ -438,7 +444,8 @@ export default {
                   {
                     title: 'Más Información',
                     description: `Para cualquier consulta sobre la política de cookies y opciones, 
-                                          por favor usa el formulario de contacto en este sitio web o haz clic <a href="#cookies">aquí</a> para obtener más información.`
+                                          por favor usa el formulario de contacto en este sitio web. Más información en la <a href="#cookies">Política de Cookies</a> 
+                                          y la <a href="#privacy">Política de Privacidad</a>.`
                   }
                 ]
               }
@@ -514,8 +521,10 @@ export default {
       this.initCookiesConsent();
 
       window.addEventListener('hashchange', () => {
-        if (window.location.hash === '#cookies') {
-          this.onOpenProgram('CookiesPolicy');
+        const programName = PROGRAMS_BY_HASH[window.location.hash];
+
+        if (programName) {
+          this.onOpenProgram(programName);
 
           CookieConsent.hidePreferences();
 

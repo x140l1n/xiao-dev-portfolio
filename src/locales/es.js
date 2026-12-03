@@ -237,7 +237,10 @@ export default {
       recaptchaError: 'Falló la verificación de reCAPTCHA. Por favor, inténtalo de nuevo.',
       serverError: 'Error del servidor. Por favor, inténtalo más tarde.',
       networkError: 'Error de conexión de red. Por favor, verifica tu conexión.'
-    }
+    },
+    privacyNotice: 'Responsable: Xiaolin Jin Lin. Finalidad: responder a tu mensaje. ' +
+      'Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a {email}. Más información en la {link}.',
+    recaptchaNotice: 'Este formulario está protegido por reCAPTCHA y se aplican la {privacy} y los {terms} de Google.'
   },
   browser: {
     title: 'Navegador',
@@ -253,6 +256,72 @@ export default {
     title: 'Política de Cookies',
     lastUpdated: 'Última actualización',
     date: '8 de octubre de 2024'
+  },
+  privacyPolicy: {
+    title: 'Política de Privacidad',
+    lastUpdated: 'Última actualización',
+    date: '3 de diciembre de 2026',
+    intro: 'Esta Política de Privacidad explica qué datos personales se tratan en {host}, para qué se usan y qué derechos tienes sobre ellos.',
+    controller: {
+      title: 'Responsable del tratamiento',
+      text: 'El responsable del tratamiento de tus datos es Xiaolin Jin Lin. Puedes contactar escribiendo a {email}.'
+    },
+    processing: {
+      title: 'Qué datos se tratan y para qué',
+      labels: {
+        data: 'Datos',
+        purpose: 'Finalidad',
+        legalBasis: 'Base legal',
+        retention: 'Conservación'
+      },
+      contact: {
+        title: 'Formulario de contacto',
+        data: 'Correo electrónico, nombre, apellidos, asunto y mensaje.',
+        purpose: 'Responder a tu mensaje. Los datos se envían por correo electrónico y no se guardan en ninguna base de datos de este sitio web.',
+        legalBasis: 'Tu consentimiento, al enviar el formulario (art. 6.1.a RGPD).',
+        retention: 'El tiempo necesario para atender tu mensaje y la relación que pueda derivarse de él.'
+      },
+      analytics: {
+        title: 'Analítica web (Google Analytics)',
+        data: 'Identificador de la cookie, secciones abiertas, tipo de dispositivo y navegador, y ubicación aproximada.',
+        purpose: 'Conocer cómo se usa el sitio web para mejorarlo.',
+        legalBasis: 'Tu consentimiento en el aviso de cookies (art. 6.1.a RGPD). ' +
+          'Solo se activa si aceptas las cookies de análisis y puedes retirarlo en cualquier momento desde el icono de cookies de la barra de tareas.',
+        retention: 'Hasta 14 meses en Google Analytics. Las cookies duran como máximo 2 años.'
+      },
+      recaptcha: {
+        title: 'Protección antispam (Google reCAPTCHA)',
+        data: 'Dirección IP, datos del navegador y del dispositivo, e interacción con la página.',
+        purpose: 'Comprobar que el formulario de contacto lo envía una persona y no un bot.',
+        legalBasis: 'Interés legítimo en proteger el formulario frente al spam y el abuso (art. 6.1.f RGPD). Solo se carga al abrir el formulario de contacto.',
+        retention: 'La que establece Google en su política de privacidad.'
+      }
+    },
+    recipients: {
+      title: 'Destinatarios y transferencias internacionales',
+      text: 'Los datos no se venden ni se ceden a terceros. ' +
+        'Para prestar el servicio intervienen el proveedor de alojamiento web, el proveedor de correo electrónico y Google (Google Analytics y reCAPTCHA). ' +
+        'Google puede tratar datos en Estados Unidos, al amparo del Marco de Privacidad de Datos UE-EE. UU. Más información en la {googlePrivacy}.'
+    },
+    rights: {
+      title: 'Tus derechos',
+      text: 'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, ' +
+        'y retirar tu consentimiento en cualquier momento, escribiendo a {email}. ' +
+        'Si consideras que tus datos no se tratan correctamente, puedes presentar una reclamación ante la Agencia Española de Protección de Datos ({aepd}).'
+    },
+    cookies: {
+      title: 'Cookies',
+      text: 'El uso de cookies se explica en la {cookiesPolicy}.'
+    },
+    changes: {
+      title: 'Cambios en esta política',
+      text: 'Esta política puede actualizarse para reflejar cambios en el sitio web o en la normativa. La fecha de la última actualización aparece al principio.'
+    },
+    links: {
+      googlePrivacy: 'Política de privacidad de Google',
+      privacy: 'Política de privacidad',
+      googleTerms: 'Términos del servicio'
+    }
   },
   cookies: {
     consent: {

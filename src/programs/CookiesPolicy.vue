@@ -86,7 +86,8 @@
           Contact Information
         </h5>
         <p class="mb-0">
-          If there are any questions about the use of cookies or other technologies, please email at <a href="mailto:info@xiaojl.dev">info@xiaojl.dev</a>.
+          If there are any questions about the use of cookies or other technologies, please email at <a href="mailto:info@xiaojl.dev">info@xiaojl.dev</a>. 
+          How personal data is processed is explained in the <a href="#privacy">Privacy Policy</a>.
         </p>
       </div>
     </article>

@@ -112,6 +112,40 @@
           {{ resultMessage }}
         </p>
       </div>
+      <div class="mb-3 mx-2 text-muted small">
+        <i18n
+          path="contactMe.privacyNotice"
+          tag="p"
+          class="mb-1"
+        >
+          <template #email>
+            <a href="mailto:info@xiaojl.dev">info@xiaojl.dev</a>
+          </template>
+          <template #link>
+            <a href="#privacy">{{ $t('privacyPolicy.title') }}</a>
+          </template>
+        </i18n>
+        <i18n
+          path="contactMe.recaptchaNotice"
+          tag="p"
+          class="mb-0"
+        >
+          <template #privacy>
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ $t('privacyPolicy.links.privacy') }}</a>
+          </template>
+          <template #terms>
+            <a
+              href="https://policies.google.com/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ $t('privacyPolicy.links.googleTerms') }}</a>
+          </template>
+        </i18n>
+      </div>
       <div class="mb-3 mx-2">
         <button
           :title="$t('contactMe.form.send')"
