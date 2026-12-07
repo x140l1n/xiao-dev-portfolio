@@ -281,6 +281,8 @@ const PROGRAMS_BY_HASH = {
   '#privacy': 'PrivacyPolicy'
 };
 
+const SINGLE_INSTANCE_PROGRAMS = ['Settings', 'CookiesPolicy', 'PrivacyPolicy'];
+
 export default {
   components: {
     TaskBar
@@ -288,6 +290,7 @@ export default {
   data() {
     return {
       idTimeoutOpenNextProgram: null,
+      pendingProgramName: null,
       isClosedToast: false,
       isClosedCookies: false,
       cookiesConsentSettings: {
@@ -524,7 +527,7 @@ export default {
         const programName = PROGRAMS_BY_HASH[window.location.hash];
 
         if (programName) {
-          this.onOpenProgram(programName);
+          this.openProgramFromLink(programName);
 
           CookieConsent.hidePreferences();
 
@@ -591,21 +594,34 @@ export default {
 
       this.$programs.forEach((program) => program.window.updateSizePosition());
     },
+    openProgramFromLink(programName) {
+      if (this.idTimeoutOpenNextProgram) {
+        this.pendingProgramName = programName;
+        return;
+      }
+
+      this.onOpenProgram(programName);
+    },
     onOpenProgram(programName, defaultProps = {}) {
       if (this.idTimeoutOpenNextProgram) return;
 
-      if (programName === 'Settings') {
-        const existingSettings = this.$programs.find((program) => program.$options.name === 'Settings');
-        if (existingSettings) {
-          existingSettings.window.bringFront();
+      if (SINGLE_INSTANCE_PROGRAMS.includes(programName)) {
+        const existingProgram = this.$programs.find((program) => program.$options.name === programName);
+        if (existingProgram) {
+          existingProgram.window.bringFront();
           return;
         }
       }
 
-      this.idTimeoutOpenNextProgram = setTimeout(
-        () => (this.idTimeoutOpenNextProgram = null),
-        1000
-      );
+      this.idTimeoutOpenNextProgram = setTimeout(() => {
+        this.idTimeoutOpenNextProgram = null;
+
+        if (this.pendingProgramName) {
+          const pendingProgramName = this.pendingProgramName;
+          this.pendingProgramName = null;
+          this.onOpenProgram(pendingProgramName);
+        }
+      }, 1000);
 
       this.getWindow().then(async (windowComponent) => {
         let windowObject = null;
