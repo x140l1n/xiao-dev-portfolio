@@ -238,6 +238,18 @@ import IconEmail from '@assets/icons/email.png';
         }
       });
     },
+    async getRecaptchaToken() {
+      try {
+        await this.$recaptchaLoaded();
+
+        return await this.$recaptcha('contactme');
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error(error);
+
+        return null;
+      }
+    },
     getMessageKey(status) {
       switch (status) {
         case 1:
@@ -267,9 +279,15 @@ import IconEmail from '@assets/icons/email.png';
       this.statusMessageKey = 'contactMe.messages.sending';
 
       try {
-        await this.$recaptchaLoaded();
+        const token = await this.getRecaptchaToken();
 
-        const token = await this.$recaptcha('contactme');
+        if (!token) {
+          this.showSuccess = false;
+          this.statusMessage = -2;
+          this.statusMessageKey = this.getMessageKey(-2);
+
+          return;
+        }
 
         formData.append('g-recaptcha-response', token);
 
