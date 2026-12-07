@@ -255,7 +255,48 @@ export default {
   cookiesPolicy: {
     title: 'Política de Cookies',
     lastUpdated: 'Última actualización',
-    date: '8 de octubre de 2024'
+    date: '30 de noviembre de 2026',
+    intro: 'Esta Política de Cookies explica cómo {host} usa cookies y tecnologías similares, para qué se usan y cómo puedes controlarlas.',
+    whatAre: {
+      title: '¿Qué son las cookies?',
+      text: 'Las cookies son pequeños archivos de datos que se guardan en tu ordenador o dispositivo móvil al visitar un sitio web. ' +
+        'Se usan mucho para que los sitios web funcionen, o funcionen mejor, y para obtener información estadística.'
+    },
+    types: {
+      title: 'Tipos de cookies utilizadas',
+      intro: 'Este sitio web usa los siguientes tipos de cookies:'
+    },
+    essential: {
+      title: '1. Cookies esenciales',
+      text: 'Son necesarias para que el sitio web funcione y no rastrean a los usuarios. ' +
+        'La cookie cc_cookie guarda tus preferencias de cookies durante 6 meses, y el almacenamiento local del navegador guarda el tema y el idioma elegidos.'
+    },
+    analytics: {
+      title: '2. Cookies de análisis',
+      text: 'Google Analytics se usa para saber cómo se usa este sitio web, por ejemplo qué secciones se abren. ' +
+        'Solo se carga, y sus cookies (_ga y _ga_*, 2 años) solo se instalan, después de aceptar las cookies de análisis. ' +
+        'Si las rechazas o retiras el consentimiento, Google Analytics se desactiva y estas cookies se borran.'
+    },
+    security: {
+      title: '3. Cookies de seguridad',
+      text: 'reCAPTCHA v3 se usa para proteger el formulario de contacto del spam y el abuso. ' +
+        'Solo se carga al abrir el formulario de contacto, y entonces Google puede instalar cookies y recoger datos para distinguir personas de bots. ' +
+        'Se aplican la {privacy} y los {terms} de Google.'
+    },
+    managing: {
+      title: 'Gestión de cookies',
+      text: 'Puedes aceptar o rechazar las cookies. Puedes cambiar tus preferencias o retirar tu consentimiento en cualquier momento ' +
+        'desde el icono de cookies de la barra de tareas. También puedes borrar las cookies desde la configuración del navegador.'
+    },
+    changes: {
+      title: 'Cambios en esta Política de Cookies',
+      text: 'Esta Política de Cookies puede actualizarse para reflejar cambios en las cookies utilizadas o en la normativa. ' +
+        'La fecha de la última actualización aparece al principio.'
+    },
+    contact: {
+      title: 'Contacto',
+      text: 'Si tienes alguna pregunta sobre el uso de cookies, escribe a {email}. El tratamiento de los datos personales se explica en la {privacyPolicy}.'
+    }
   },
   privacyPolicy: {
     title: 'Política de Privacidad',
@@ -299,8 +340,8 @@ export default {
     },
     recipients: {
       title: 'Destinatarios y transferencias internacionales',
-      text: 'Los datos no se venden ni se ceden a terceros. ' +
-        'Para prestar el servicio intervienen el proveedor de alojamiento web, el proveedor de correo electrónico y Google (Google Analytics y reCAPTCHA). ' +
+      text: 'Los datos no se venden. Solo se comparten con los proveedores necesarios para prestar el servicio: ' +
+        'el proveedor de alojamiento web, el proveedor de correo electrónico y Google (Google Analytics y reCAPTCHA). ' +
         'Google puede tratar datos en Estados Unidos, al amparo del Marco de Privacidad de Datos UE-EE. UU. Más información en la {googlePrivacy}.'
     },
     rights: {

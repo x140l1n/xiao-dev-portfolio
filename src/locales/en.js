@@ -254,7 +254,47 @@ export default {
   cookiesPolicy: {
     title: 'Cookies Policy',
     lastUpdated: 'Last updated',
-    date: 'October 8, 2024'
+    date: 'November 30, 2026',
+    intro: 'This Cookies Policy explains how {host} uses cookies and similar technologies, why they are used and how to control them.',
+    whatAre: {
+      title: 'What are cookies?',
+      text: 'Cookies are small data files that are placed on your computer or mobile device when you visit a website. ' +
+        'They are widely used to make websites work, or work more efficiently, and to provide reporting information.'
+    },
+    types: {
+      title: 'Types of cookies used',
+      intro: 'This website uses the following types of cookies:'
+    },
+    essential: {
+      title: '1. Essential cookies',
+      text: 'These cookies are necessary for this website to work and do not track users. ' +
+        'The cc_cookie cookie stores the cookie preferences for 6 months, and the browser local storage keeps the selected theme and language.'
+    },
+    analytics: {
+      title: '2. Analytics cookies',
+      text: 'Google Analytics is used to collect information about how this website is used, such as which sections are opened. ' +
+        'It is only loaded, and its cookies (_ga and _ga_*, 2 years) are only set, after the analytics cookies are accepted. ' +
+        'If they are rejected or the consent is withdrawn, Google Analytics is disabled and these cookies are deleted.'
+    },
+    security: {
+      title: '3. Security cookies',
+      text: 'reCAPTCHA v3 is used to protect the contact form from spam and abuse. ' +
+        'It is only loaded when the contact form is opened, and Google may then set cookies and collect data to tell humans and bots apart. ' +
+        'The Google {privacy} and {terms} apply.'
+    },
+    managing: {
+      title: 'Managing cookies',
+      text: 'You can accept or reject cookies. Your preferences can be changed or your consent withdrawn at any time from the cookie icon in the taskbar. ' +
+        'Cookies can also be deleted from the browser settings.'
+    },
+    changes: {
+      title: 'Changes to this Cookies Policy',
+      text: 'This Cookies Policy may be updated to reflect changes to the cookies used or to the regulations. The date of the last update is shown at the top.'
+    },
+    contact: {
+      title: 'Contact information',
+      text: 'If you have any questions about the use of cookies, please write to {email}. How personal data is processed is explained in the {privacyPolicy}.'
+    }
   },
   privacyPolicy: {
     title: 'Privacy Policy',
@@ -298,8 +338,8 @@ export default {
     },
     recipients: {
       title: 'Recipients and international transfers',
-      text: 'The data is not sold or shared with third parties. ' +
-        'The web hosting provider, the email provider and Google (Google Analytics and reCAPTCHA) take part in providing the service. ' +
+      text: 'The data is not sold. It is only shared with the providers needed to run the service: ' +
+        'the web hosting provider, the email provider and Google (Google Analytics and reCAPTCHA). ' +
         'Google may process data in the United States under the EU-U.S. Data Privacy Framework. More information in the {googlePrivacy}.'
     },
     rights: {
