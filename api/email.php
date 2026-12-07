@@ -180,9 +180,12 @@ function verifyRecaptcha(string $token): ?bool
         ? (float) $_ENV['RECAPTCHA_MIN_SCORE']
         : RECAPTCHA_DEFAULT_MIN_SCORE;
 
+    $allowed_hostnames = array_filter(array_map('trim', explode(',', $_ENV['RECAPTCHA_ALLOWED_HOSTNAMES'] ?? '')));
+
     return ($recaptcha->success ?? false) === true
         && ($recaptcha->action ?? '') === RECAPTCHA_ACTION
-        && (float) ($recaptcha->score ?? 0) >= $min_score;
+        && (float) ($recaptcha->score ?? 0) >= $min_score
+        && (!$allowed_hostnames || in_array($recaptcha->hostname ?? '', $allowed_hostnames, true));
 }
 
 /**

@@ -151,6 +151,7 @@ CONTACT_MAIL_TO=
 RECAPTCHA_URL_VERIFY=https://www.google.com/recaptcha/api/siteverify
 RECAPTCHA_V3_SECRET_KEY=
 RECAPTCHA_MIN_SCORE=0.5
+RECAPTCHA_ALLOWED_HOSTNAMES=
 ```
 
 - `APP_NAME`: The name of the application.
@@ -165,6 +166,7 @@ RECAPTCHA_MIN_SCORE=0.5
 - `RECAPTCHA_URL_VERIFY`: It's the default Google URL used to validate reCAPTCHA responses (default: `https://www.google.com/recaptcha/api/siteverify`).
 - `RECAPTCHA_V3_SECRET_KEY`: The secret key for reCAPTCHA v3 validation.
 - `RECAPTCHA_MIN_SCORE`: Minimum reCAPTCHA v3 score (0.0 to 1.0) required to send the contact form (default: `0.5`).
+- `RECAPTCHA_ALLOWED_HOSTNAMES`: Optional comma-separated list of hostnames the reCAPTCHA token must come from (e.g. `xiaojl.dev,www.xiaojl.dev`). Leave empty to skip this check.
 
 Once the environment variables are set, you can start the PHP server by running:
 
