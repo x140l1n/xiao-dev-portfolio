@@ -239,7 +239,7 @@ export default {
     },
     privacyNotice: 'Controller: Xiaolin Jin Lin. Purpose: to reply to your message. ' +
       'You can exercise your rights of access, rectification and erasure by writing to {email}. More information in the {link}.',
-    recaptchaNotice: 'This form is protected by reCAPTCHA and the Google {privacy} and {terms} apply.'
+    recaptchaNotice: 'This site is protected by reCAPTCHA. The Google {privacy} and {terms} apply.'
   },
   browser: {
     title: 'Browser',
@@ -254,7 +254,7 @@ export default {
   cookiesPolicy: {
     title: 'Cookies Policy',
     lastUpdated: 'Last updated',
-    date: 'November 30, 2026',
+    date: 'December 8, 2026',
     intro: 'This Cookies Policy explains how {host} uses cookies and similar technologies, why they are used and how to control them.',
     whatAre: {
       title: 'What are cookies?',
@@ -279,7 +279,8 @@ export default {
     security: {
       title: '3. Security cookies',
       text: 'reCAPTCHA v3 is used to protect the contact form from spam and abuse. ' +
-        'It is only loaded when the contact form is opened, and Google may then set cookies and collect data to tell humans and bots apart. ' +
+        'It is only loaded when the contact form is opened. It then sets the _GRECAPTCHA cookie, needed for its risk analysis, ' +
+        'and it is loaded from www.recaptcha.net to avoid other Google cookies. ' +
         'The Google {privacy} and {terms} apply.'
     },
     managing: {
@@ -299,7 +300,7 @@ export default {
   privacyPolicy: {
     title: 'Privacy Policy',
     lastUpdated: 'Last updated',
-    date: 'December 3, 2026',
+    date: 'December 8, 2026',
     intro: 'This Privacy Policy explains which personal data is processed on {host}, what it is used for and which rights you have over it.',
     controller: {
       title: 'Data controller',
@@ -322,11 +323,12 @@ export default {
       },
       analytics: {
         title: 'Web analytics (Google Analytics)',
-        data: 'Cookie identifier, sections opened, device and browser type, and approximate location.',
+        data: 'Cookie identifier, sections opened, device and browser type, and approximate location. Google Analytics does not store the IP address.',
         purpose: 'To understand how the website is used in order to improve it.',
         legalBasis: 'Your consent in the cookie banner (art. 6.1.a GDPR). ' +
           'It is only enabled if you accept the analytics cookies, and you can withdraw it at any time from the cookie icon in the taskbar.',
-        retention: 'Up to 14 months in Google Analytics. The cookies last 2 years at most.'
+        retention: 'User-level and event-level data is kept for 14 months at most; aggregated statistical reports have no such limit. ' +
+          'The cookies last 2 years at most.'
       },
       recaptcha: {
         title: 'Spam protection (Google reCAPTCHA)',

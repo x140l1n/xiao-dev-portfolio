@@ -240,7 +240,7 @@ export default {
     },
     privacyNotice: 'Responsable: Xiaolin Jin Lin. Finalidad: responder a tu mensaje. ' +
       'Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a {email}. Más información en la {link}.',
-    recaptchaNotice: 'Este formulario está protegido por reCAPTCHA y se aplican la {privacy} y los {terms} de Google.'
+    recaptchaNotice: 'Este sitio está protegido por reCAPTCHA. Se aplican la {privacy} y los {terms} de Google.'
   },
   browser: {
     title: 'Navegador',
@@ -255,7 +255,7 @@ export default {
   cookiesPolicy: {
     title: 'Política de Cookies',
     lastUpdated: 'Última actualización',
-    date: '30 de noviembre de 2026',
+    date: '8 de diciembre de 2026',
     intro: 'Esta Política de Cookies explica cómo {host} usa cookies y tecnologías similares, para qué se usan y cómo puedes controlarlas.',
     whatAre: {
       title: '¿Qué son las cookies?',
@@ -280,7 +280,8 @@ export default {
     security: {
       title: '3. Cookies de seguridad',
       text: 'reCAPTCHA v3 se usa para proteger el formulario de contacto del spam y el abuso. ' +
-        'Solo se carga al abrir el formulario de contacto, y entonces Google puede instalar cookies y recoger datos para distinguir personas de bots. ' +
+        'Solo se carga al abrir el formulario de contacto. Entonces instala la cookie _GRECAPTCHA, necesaria para su análisis de riesgo, ' +
+        'y se carga desde www.recaptcha.net para evitar otras cookies de Google. ' +
         'Se aplican la {privacy} y los {terms} de Google.'
     },
     managing: {
@@ -301,7 +302,7 @@ export default {
   privacyPolicy: {
     title: 'Política de Privacidad',
     lastUpdated: 'Última actualización',
-    date: '3 de diciembre de 2026',
+    date: '8 de diciembre de 2026',
     intro: 'Esta Política de Privacidad explica qué datos personales se tratan en {host}, para qué se usan y qué derechos tienes sobre ellos.',
     controller: {
       title: 'Responsable del tratamiento',
@@ -324,11 +325,12 @@ export default {
       },
       analytics: {
         title: 'Analítica web (Google Analytics)',
-        data: 'Identificador de la cookie, secciones abiertas, tipo de dispositivo y navegador, y ubicación aproximada.',
+        data: 'Identificador de la cookie, secciones abiertas, tipo de dispositivo y navegador, y ubicación aproximada. Google Analytics no guarda la dirección IP.',
         purpose: 'Conocer cómo se usa el sitio web para mejorarlo.',
         legalBasis: 'Tu consentimiento en el aviso de cookies (art. 6.1.a RGPD). ' +
           'Solo se activa si aceptas las cookies de análisis y puedes retirarlo en cualquier momento desde el icono de cookies de la barra de tareas.',
-        retention: 'Hasta 14 meses en Google Analytics. Las cookies duran como máximo 2 años.'
+        retention: 'Los datos a nivel de usuario y de evento se conservan como máximo 14 meses; los informes estadísticos agregados no tienen ese límite. ' +
+          'Las cookies duran como máximo 2 años.'
       },
       recaptcha: {
         title: 'Protección antispam (Google reCAPTCHA)',
