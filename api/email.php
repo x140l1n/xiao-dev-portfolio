@@ -160,8 +160,6 @@ function verifyRecaptcha(string $token): ?bool
     $response = curl_exec($ch);
     $curl_error = curl_error($ch);
 
-    curl_close($ch);
-
     if ($response === false) {
         $logger->error('Error verifying reCAPTCHA: ' . $curl_error);
 
@@ -180,12 +178,12 @@ function verifyRecaptcha(string $token): ?bool
         ? (float) $_ENV['RECAPTCHA_MIN_SCORE']
         : RECAPTCHA_DEFAULT_MIN_SCORE;
 
-    $allowed_hostnames = array_filter(array_map('trim', explode(',', $_ENV['RECAPTCHA_ALLOWED_HOSTNAMES'] ?? '')));
+    $allowed_hostnames = array_filter(array_map('strtolower', array_map('trim', explode(',', $_ENV['RECAPTCHA_ALLOWED_HOSTNAMES'] ?? ''))));
 
     return ($recaptcha->success ?? false) === true
         && ($recaptcha->action ?? '') === RECAPTCHA_ACTION
         && (float) ($recaptcha->score ?? 0) >= $min_score
-        && (!$allowed_hostnames || in_array($recaptcha->hostname ?? '', $allowed_hostnames, true));
+        && (!$allowed_hostnames || in_array(strtolower($recaptcha->hostname ?? ''), $allowed_hostnames, true));
 }
 
 /**
