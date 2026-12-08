@@ -112,6 +112,40 @@
           {{ resultMessage }}
         </p>
       </div>
+      <div class="mb-3 mx-2 text-muted small">
+        <i18n
+          path="contactMe.privacyNotice"
+          tag="p"
+          class="mb-1"
+        >
+          <template #email>
+            <a href="mailto:info@xiaojl.dev">info@xiaojl.dev</a>
+          </template>
+          <template #link>
+            <a href="#privacy">{{ $t('privacyPolicy.title') }}</a>
+          </template>
+        </i18n>
+        <i18n
+          path="contactMe.recaptchaNotice"
+          tag="p"
+          class="mb-0"
+        >
+          <template #privacy>
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ $t('privacyPolicy.links.privacy') }}</a>
+          </template>
+          <template #terms>
+            <a
+              href="https://policies.google.com/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ $t('privacyPolicy.links.googleTerms') }}</a>
+          </template>
+        </i18n>
+      </div>
       <div class="mb-3 mx-2">
         <button
           :title="$t('contactMe.form.send')"
@@ -158,7 +192,9 @@
 </template>
 
 <script>
+import Vue from 'vue';
 import Component from 'vue-class-component';
+import { VueReCaptcha } from 'vue-recaptcha-v3';
 import Program from '@programs/Program';
 import IconEmail from '@assets/icons/email.png';
 
@@ -188,7 +224,32 @@ import IconEmail from '@assets/icons/email.png';
     this.init();
   },
   methods: {
-    init() {},
+    init() {
+      this.loadRecaptcha();
+    },
+    loadRecaptcha() {
+      if (!process.env.VUE_APP_RECAPTCHA_V3_SITE_KEY) return;
+
+      Vue.use(VueReCaptcha, {
+        siteKey: process.env.VUE_APP_RECAPTCHA_V3_SITE_KEY,
+        loaderOptions: {
+          useRecaptchaNet: true,
+          autoHideBadge: true
+        }
+      });
+    },
+    async getRecaptchaToken() {
+      try {
+        await this.$recaptchaLoaded();
+
+        return await this.$recaptcha('contactme');
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error(error);
+
+        return null;
+      }
+    },
     getMessageKey(status) {
       switch (status) {
         case 1:
@@ -218,9 +279,15 @@ import IconEmail from '@assets/icons/email.png';
       this.statusMessageKey = 'contactMe.messages.sending';
 
       try {
-        await this.$recaptchaLoaded();
+        const token = await this.getRecaptchaToken();
 
-        const token = await this.$recaptcha('contactme');
+        if (!token) {
+          this.showSuccess = false;
+          this.statusMessage = -2;
+          this.statusMessageKey = this.getMessageKey(-2);
+
+          return;
+        }
 
         formData.append('g-recaptcha-response', token);
 

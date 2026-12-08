@@ -52,12 +52,12 @@ const RESPONSES = [
         'http_code' => 422
     ],
     'invalid_recaptcha' => [
-        'status' => -1,
+        'status' => -2,
         'message' => 'The reCAPTCHA is invalid.',
         'http_code' => 422
     ],
     'recaptcha_not_completed' => [
-        'status' => -1,
+        'status' => -2,
         'message' => 'The reCAPTCHA has not been completed.',
         'http_code' => 422
     ],
@@ -67,6 +67,10 @@ const RESPONSES = [
         'http_code' => 400
     ]
 ];
+
+const RECAPTCHA_ACTION = 'contactme';
+
+const RECAPTCHA_DEFAULT_MIN_SCORE = 0.5;
 
 $logs_dir = __DIR__ . '/logs';
 
@@ -120,6 +124,71 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
 }
 
 /**
+ * Escape a value so it is rendered as text inside the email HTML body.
+ *
+ * @param string $value
+ * @return string
+ */
+function escapeHtml(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/**
+ * Verify a reCAPTCHA v3 token with Google.
+ *
+ * @param string $token
+ * @return bool|null True if the token is valid, false if it is not, null if it could not be verified.
+ */
+function verifyRecaptcha(string $token): ?bool
+{
+    global $logger;
+
+    $ch = curl_init($_ENV['RECAPTCHA_URL_VERIFY']);
+
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'secret' => $_ENV['RECAPTCHA_V3_SECRET_KEY'],
+            'response' => $token
+        ]),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 10
+    ]);
+
+    $response = curl_exec($ch);
+    $curl_error = curl_error($ch);
+
+    curl_close($ch);
+
+    if ($response === false) {
+        $logger->error('Error verifying reCAPTCHA: ' . $curl_error);
+
+        return null;
+    }
+
+    $recaptcha = json_decode($response);
+
+    if (!is_object($recaptcha)) {
+        $logger->error('Error verifying reCAPTCHA: invalid response.');
+
+        return null;
+    }
+
+    $min_score = is_numeric($_ENV['RECAPTCHA_MIN_SCORE'] ?? null)
+        ? (float) $_ENV['RECAPTCHA_MIN_SCORE']
+        : RECAPTCHA_DEFAULT_MIN_SCORE;
+
+    $allowed_hostnames = array_filter(array_map('trim', explode(',', $_ENV['RECAPTCHA_ALLOWED_HOSTNAMES'] ?? '')));
+
+    return ($recaptcha->success ?? false) === true
+        && ($recaptcha->action ?? '') === RECAPTCHA_ACTION
+        && (float) ($recaptcha->score ?? 0) >= $min_score
+        && (!$allowed_hostnames || in_array($recaptcha->hostname ?? '', $allowed_hostnames, true));
+}
+
+/**
  * Send an email.
  * 
  * @return array<string, mixed>
@@ -147,25 +216,13 @@ function sendEmail(): array
         return RESPONSES['recaptcha_not_completed'];
     }
 
-    $recaptcha_url = $_ENV['RECAPTCHA_URL_VERIFY'];
-    $recaptcha_secret = $_ENV['RECAPTCHA_V3_SECRET_KEY'];
+    $is_recaptcha_valid = verifyRecaptcha($g_recaptcha_response);
 
-    $recaptcha_url = $recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $g_recaptcha_response;
+    if ($is_recaptcha_valid === null) {
+        return RESPONSES['error'];
+    }
 
-    $ch = curl_init();
-
-    curl_setopt($ch, CURLOPT_URL, $recaptcha_url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-
-    $recaptcha_response = curl_exec($ch);
-
-    curl_close($ch);
-
-    $recaptcha = json_decode($recaptcha_response);
-
-    if (!$recaptcha->success) {
+    if (!$is_recaptcha_valid) {
         return RESPONSES['invalid_recaptcha'];
     }
 
@@ -188,15 +245,17 @@ function sendEmail(): array
             $mail->addAddress($email);
         }
 
+        $host = escapeHtml($_SERVER['HTTP_HOST'] ?? '');
+
         $mail->Subject = $subject;
         $mail->Body = '
             <html>
             <body>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>First name:</strong><br>' . $firstname . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Last name:</strong><br>' . $lastname . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Email:</strong><br>' . $from . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Message:</strong><br>' . nl2br(mb_convert_encoding($message, 'UTF-8', 'auto')) . '</p>
-                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><em>This message was sent from the website \'<a href=\'' . $_SERVER['HTTP_HOST'] . '\'>' . $_SERVER['HTTP_HOST'] . '</a>\'.</em></p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>First name:</strong><br>' . escapeHtml($firstname) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Last name:</strong><br>' . escapeHtml($lastname) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Email:</strong><br>' . escapeHtml($from) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><strong>Message:</strong><br>' . nl2br(escapeHtml(mb_convert_encoding($message, 'UTF-8', 'auto'))) . '</p>
+                <p style=\'font-family: Arial, sans-serif; font-size: 14px;\'><em>This message was sent from the website \'<a href=\'' . $host . '\'>' . $host . '</a>\'.</em></p>
             </body>
             </html>
         ';

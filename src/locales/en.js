@@ -236,7 +236,10 @@ export default {
       recaptchaError: 'reCAPTCHA verification failed. Please try again.',
       serverError: 'Server error. Please try again later.',
       networkError: 'Network connection error. Please check your connection.'
-    }
+    },
+    privacyNotice: 'Controller: Xiaolin Jin Lin. Purpose: to reply to your message. ' +
+      'You can exercise your rights of access, rectification and erasure by writing to {email}. More information in the {link}.',
+    recaptchaNotice: 'This site is protected by reCAPTCHA. The Google {privacy} and {terms} apply.'
   },
   browser: {
     title: 'Browser',
@@ -251,7 +254,114 @@ export default {
   cookiesPolicy: {
     title: 'Cookies Policy',
     lastUpdated: 'Last updated',
-    date: 'October 8, 2024'
+    date: 'December 8, 2026',
+    intro: 'This Cookies Policy explains how {host} uses cookies and similar technologies, why they are used and how to control them.',
+    whatAre: {
+      title: 'What are cookies?',
+      text: 'Cookies are small data files that are placed on your computer or mobile device when you visit a website. ' +
+        'They are widely used to make websites work, or work more efficiently, and to provide reporting information.'
+    },
+    types: {
+      title: 'Types of cookies used',
+      intro: 'This website uses the following types of cookies:'
+    },
+    essential: {
+      title: '1. Essential cookies',
+      text: 'These cookies are necessary for this website to work and do not track users. ' +
+        'The cc_cookie cookie stores the cookie preferences for 6 months, and the browser local storage keeps the selected theme and language.'
+    },
+    analytics: {
+      title: '2. Analytics cookies',
+      text: 'Google Analytics is used to collect information about how this website is used, such as which sections are opened. ' +
+        'It is only loaded, and its cookies (_ga and _ga_*, 2 years) are only set, after the analytics cookies are accepted. ' +
+        'If they are rejected or the consent is withdrawn, Google Analytics is disabled and these cookies are deleted.'
+    },
+    security: {
+      title: '3. Security cookies',
+      text: 'reCAPTCHA v3 is used to protect the contact form from spam and abuse. ' +
+        'It is only loaded when the contact form is opened. It then sets the _GRECAPTCHA cookie, needed for its risk analysis, ' +
+        'and it is loaded from www.recaptcha.net to avoid other Google cookies. ' +
+        'The Google {privacy} and {terms} apply.'
+    },
+    managing: {
+      title: 'Managing cookies',
+      text: 'You can accept or reject cookies. Your preferences can be changed or your consent withdrawn at any time from the cookie icon in the taskbar. ' +
+        'Cookies can also be deleted from the browser settings.'
+    },
+    changes: {
+      title: 'Changes to this Cookies Policy',
+      text: 'This Cookies Policy may be updated to reflect changes to the cookies used or to the regulations. The date of the last update is shown at the top.'
+    },
+    contact: {
+      title: 'Contact information',
+      text: 'If you have any questions about the use of cookies, please write to {email}. How personal data is processed is explained in the {privacyPolicy}.'
+    }
+  },
+  privacyPolicy: {
+    title: 'Privacy Policy',
+    lastUpdated: 'Last updated',
+    date: 'December 8, 2026',
+    intro: 'This Privacy Policy explains which personal data is processed on {host}, what it is used for and which rights you have over it.',
+    controller: {
+      title: 'Data controller',
+      text: 'The controller of your data is Xiaolin Jin Lin. You can get in touch by writing to {email}.'
+    },
+    processing: {
+      title: 'Which data is processed and why',
+      labels: {
+        data: 'Data',
+        purpose: 'Purpose',
+        legalBasis: 'Legal basis',
+        retention: 'Retention'
+      },
+      contact: {
+        title: 'Contact form',
+        data: 'Email address, first name, last name, subject and message.',
+        purpose: 'To reply to your message. The data is sent by email and is not stored in any database of this website.',
+        legalBasis: 'Your consent, given when sending the form (art. 6.1.a GDPR).',
+        retention: 'As long as needed to handle your message and any relationship arising from it.'
+      },
+      analytics: {
+        title: 'Web analytics (Google Analytics)',
+        data: 'Cookie identifier, sections opened, device and browser type, and approximate location. Google Analytics does not store the IP address.',
+        purpose: 'To understand how the website is used in order to improve it.',
+        legalBasis: 'Your consent in the cookie banner (art. 6.1.a GDPR). ' +
+          'It is only enabled if you accept the analytics cookies, and you can withdraw it at any time from the cookie icon in the taskbar.',
+        retention: 'User-level and event-level data is kept for 14 months at most; aggregated statistical reports have no such limit. ' +
+          'The cookies last 2 years at most.'
+      },
+      recaptcha: {
+        title: 'Spam protection (Google reCAPTCHA)',
+        data: 'IP address, browser and device data, and interaction with the page.',
+        purpose: 'To check that the contact form is sent by a person and not by a bot.',
+        legalBasis: 'Legitimate interest in protecting the form against spam and abuse (art. 6.1.f GDPR). It is only loaded when the contact form is opened.',
+        retention: 'As set by Google in its privacy policy.'
+      }
+    },
+    recipients: {
+      title: 'Recipients and international transfers',
+      text: 'The data is not sold. It is only shared with the providers needed to run the service: ' +
+        'the web hosting provider, the email provider and Google (Google Analytics and reCAPTCHA). ' +
+        'Google may process data in the United States under the EU-U.S. Data Privacy Framework. More information in the {googlePrivacy}.'
+    },
+    rights: {
+      title: 'Your rights',
+      text: 'You can exercise your rights of access, rectification, erasure, objection, restriction of processing and portability, and withdraw your consent at any time, by writing to {email}. ' +
+        'If you consider that your data is not processed correctly, you can lodge a complaint with the Spanish Data Protection Agency ({aepd}).'
+    },
+    cookies: {
+      title: 'Cookies',
+      text: 'The use of cookies is explained in the {cookiesPolicy}.'
+    },
+    changes: {
+      title: 'Changes to this policy',
+      text: 'This policy may be updated to reflect changes to the website or to the regulations. The date of the last update is shown at the top.'
+    },
+    links: {
+      googlePrivacy: 'Google Privacy Policy',
+      privacy: 'Privacy Policy',
+      googleTerms: 'Terms of Service'
+    }
   },
   cookies: {
     consent: {

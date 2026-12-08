@@ -271,7 +271,17 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
 import TaskBar from '@components/TaskBar.vue';
 import Vue from 'vue';
+import { bootstrap as bootstrapAnalytics } from 'vue-gtag';
 import { v4 } from 'uuid';
+
+let isAnalyticsBootstrapped = false;
+
+const PROGRAMS_BY_HASH = {
+  '#cookies': 'CookiesPolicy',
+  '#privacy': 'PrivacyPolicy'
+};
+
+const SINGLE_INSTANCE_PROGRAMS = ['Settings', 'CookiesPolicy', 'PrivacyPolicy'];
 
 export default {
   components: {
@@ -280,6 +290,7 @@ export default {
   data() {
     return {
       idTimeoutOpenNextProgram: null,
+      pendingProgramName: null,
       isClosedToast: false,
       isClosedCookies: false,
       cookiesConsentSettings: {
@@ -294,7 +305,7 @@ export default {
           analytics: {
             readonly: false,
             label: 'Performance and Analytics Cookies',
-            description: 'These cookies allow the website to remember the choices you have made in the past and to help improve this website.',
+            description: 'These cookies help to understand how visitors use this website, such as which sections are opened, in order to improve it.',
             autoClear: {
               cookies: [
                 {
@@ -337,8 +348,8 @@ export default {
                 sections: [
                   {
                     title: 'Cookie Usage',
-                    description: `Cookies are used to ensure the basic functionalities of the website and to enhance online experience. 
-                                    This includes the use of Google Analytics for tracking page visits and reCAPTCHA v3 for security.`
+                    description: `Cookies are used to ensure the basic functionalities of the website and, only if you accept them, to analyze its traffic with Google Analytics. 
+                                    reCAPTCHA v3 is loaded only when the contact form is opened, to protect it against spam.`
                   },
                   {
                     title: 'Strictly Necessary Cookies',
@@ -347,7 +358,7 @@ export default {
                   },
                   {
                     title: 'Performance and Analytics Cookies',
-                    description: 'These cookies allow the website to remember the choices made in the past and to help improve this website.',
+                    description: 'These cookies help to understand how visitors use this website, such as which sections are opened, in order to improve it. They are only set if you accept them.',
                     linkedCategory: 'analytics',
                     cookieTable: {
                       headers: {
@@ -360,14 +371,14 @@ export default {
                         {
                           name: '_ga',
                           domain: 'Google Analytics',
-                          description: 'Cookie set by <a href="#das">Google Analytics</a> for tracking user interactions.',
-                          expiration: 'Expires after 12 months'
+                          description: 'Distinguishes unique visitors.',
+                          expiration: '2 years'
                         },
                         {
-                          name: '_gid',
+                          name: '_ga_*',
                           domain: 'Google Analytics',
-                          description: 'Cookie set by <a href="#das">Google Analytics</a> for session tracking.',
-                          expiration: 'Expires after 24 hours'
+                          description: 'Keeps the session state.',
+                          expiration: '2 years'
                         }
                       ]
                     }
@@ -375,7 +386,8 @@ export default {
                   {
                     title: 'More Information',
                     description: `For any queries regarding the cookie policy and choices, 
-                                          please use the contact form on this website or click <a href="#cookies">here</a> to learn more.`
+                                          please use the contact form on this website. More information in the <a href="#cookies">Cookies Policy</a> 
+                                          and the <a href="#privacy">Privacy Policy</a>.`
                   }
                 ]
               }
@@ -397,8 +409,8 @@ export default {
                 sections: [
                   {
                     title: 'Uso de Cookies',
-                    description: `Las cookies se utilizan para garantizar las funcionalidades básicas del sitio web y mejorar la experiencia online. 
-                                    Esto incluye el uso de Google Analytics para rastrear visitas de páginas y reCAPTCHA v3 para seguridad.`
+                    description: `Las cookies se utilizan para garantizar las funcionalidades básicas del sitio web y, solo si las aceptas, para analizar su tráfico con Google Analytics. 
+                                    reCAPTCHA v3 solo se carga al abrir el formulario de contacto, para protegerlo del spam.`
                   },
                   {
                     title: 'Cookies Estrictamente Necesarias',
@@ -407,7 +419,7 @@ export default {
                   },
                   {
                     title: 'Cookies de Rendimiento y Análisis',
-                    description: 'Estas cookies permiten al sitio web recordar las decisiones que has tomado en el pasado y ayudar a mejorar este sitio web.',
+                    description: 'Estas cookies ayudan a entender cómo se usa este sitio web, por ejemplo qué secciones se abren, para poder mejorarlo. Solo se instalan si las aceptas.',
                     linkedCategory: 'analytics',
                     cookieTable: {
                       headers: {
@@ -420,14 +432,14 @@ export default {
                         {
                           name: '_ga',
                           domain: 'Google Analytics',
-                          description: 'Cookie establecida por <a href="#das">Google Analytics</a> para rastrear interacciones del usuario.',
-                          expiration: 'Expira después de 12 meses'
+                          description: 'Distingue a los visitantes únicos.',
+                          expiration: '2 años'
                         },
                         {
-                          name: '_gid',
+                          name: '_ga_*',
                           domain: 'Google Analytics',
-                          description: 'Cookie establecida por <a href="#das">Google Analytics</a> para rastreo de sesión.',
-                          expiration: 'Expira después de 24 horas'
+                          description: 'Mantiene el estado de la sesión.',
+                          expiration: '2 años'
                         }
                       ]
                     }
@@ -435,7 +447,8 @@ export default {
                   {
                     title: 'Más Información',
                     description: `Para cualquier consulta sobre la política de cookies y opciones, 
-                                          por favor usa el formulario de contacto en este sitio web o haz clic <a href="#cookies">aquí</a> para obtener más información.`
+                                          por favor usa el formulario de contacto en este sitio web. Más información en la <a href="#cookies">Política de Cookies</a> 
+                                          y la <a href="#privacy">Política de Privacidad</a>.`
                   }
                 ]
               }
@@ -511,8 +524,10 @@ export default {
       this.initCookiesConsent();
 
       window.addEventListener('hashchange', () => {
-        if (window.location.hash === '#cookies') {
-          this.onOpenProgram('CookiesPolicy');
+        const programName = PROGRAMS_BY_HASH[window.location.hash];
+
+        if (programName) {
+          this.openProgramFromLink(programName);
 
           CookieConsent.hidePreferences();
 
@@ -529,20 +544,31 @@ export default {
     updateCookiesLanguage(newLocale) {
       this.cookiesConsentSettings.language.default = newLocale;
 
-      CookieConsent.reset(true);
-
-      this.initCookiesConsent();
-
-      this.$forceUpdate();
+      CookieConsent.setLanguage(newLocale);
     },
     onCookiesConsented(cookie) {
       if (cookie.categories.includes('analytics')) {
-        this.$gtag?.optIn();
+        this.enableAnalytics();
       } else {
-        this.$gtag?.optOut();
+        this.disableAnalytics();
       }
 
       this.isClosedCookies = true;
+    },
+    enableAnalytics() {
+      if (!this.$gtag) return;
+
+      if (!isAnalyticsBootstrapped) {
+        bootstrapAnalytics();
+        isAnalyticsBootstrapped = true;
+      }
+
+      this.$gtag.optIn();
+    },
+    disableAnalytics() {
+      this.$gtag?.optOut();
+
+      CookieConsent.eraseCookies(/^(_ga|_gid)/);
     },
     checkMetaThemeColor() {
       const metaThemeColor = document.querySelector('meta[name=theme-color]');
@@ -568,21 +594,34 @@ export default {
 
       this.$programs.forEach((program) => program.window.updateSizePosition());
     },
+    openProgramFromLink(programName) {
+      if (this.idTimeoutOpenNextProgram) {
+        this.pendingProgramName = programName;
+        return;
+      }
+
+      this.onOpenProgram(programName);
+    },
     onOpenProgram(programName, defaultProps = {}) {
       if (this.idTimeoutOpenNextProgram) return;
 
-      if (programName === 'Settings') {
-        const existingSettings = this.$programs.find((program) => program.$options.name === 'Settings');
-        if (existingSettings) {
-          existingSettings.window.bringFront();
+      if (SINGLE_INSTANCE_PROGRAMS.includes(programName)) {
+        const existingProgram = this.$programs.find((program) => program.$options.name === programName);
+        if (existingProgram) {
+          existingProgram.window.bringFront();
           return;
         }
       }
 
-      this.idTimeoutOpenNextProgram = setTimeout(
-        () => (this.idTimeoutOpenNextProgram = null),
-        1000
-      );
+      this.idTimeoutOpenNextProgram = setTimeout(() => {
+        this.idTimeoutOpenNextProgram = null;
+
+        if (this.pendingProgramName) {
+          const pendingProgramName = this.pendingProgramName;
+          this.pendingProgramName = null;
+          this.onOpenProgram(pendingProgramName);
+        }
+      }, 1000);
 
       this.getWindow().then(async (windowComponent) => {
         let windowObject = null;
